@@ -1,0 +1,25 @@
+# Dedup-List
+
+Given a JSON output from [dupe-krill](https://github.com/kornelski/dupe-krill),
+either list the sets of duplicates in a human-readable format, or
+go through each of them with the option to delete one of the duplicates in each
+set.
+
+## Usage
+
+First execute `dupe-krill` to get a list of duplicate file-sets.:
+```
+dupe-krill -d --json . > results.json
+```
+
+Then, to list each set in a readable format:
+```
+dedup-list results.json
+```
+
+Otherwise, to go through each file-set in turn with the option to delete one, execute:
+
+```
+dedup-list --act results.json
+```
+
