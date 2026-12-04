@@ -7,7 +7,7 @@ set.
 
 ## Usage
 
-First execute `dupe-krill` to get a list of duplicate file-sets.:
+First execute `dupe-krill` to get a list of duplicate file-sets:
 ```
 dupe-krill -d --json . > results.json
 ```
@@ -23,3 +23,17 @@ Otherwise, to go through each file-set in turn with the option to delete one, ex
 dedup-list --act results.json
 ```
 
+You can also work with only a subset of the data:
+```
+dedup-list --search <search term> [--act] results.json
+```
+
+## Usage (in short)
+```
+Usage: dedup-list [OPTIONS] <filename>
+
+Options:
+  -a, --act[=true|false]   If true, the programme will go through each entry
+                             and allow the user to delete one of the duplicates.
+  -s, --search string      Search entries for the given search term
+```
