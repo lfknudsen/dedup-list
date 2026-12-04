@@ -61,11 +61,11 @@ func main() {
 		after:
 			continue
 		}
-		fmt.Printf("Found \033[93m%d\033[0m duplicate sets:\n", len(matches))
 	} else {
 		matches = dedup.Dupes
 	}
 
+	fmt.Printf("Found \033[93m%d\033[0m duplicate sets:\n", len(matches))
 	for i, set := range matches {
 		fmt.Printf("\033[92mDuplicate Set % 4d\033[0m\n", i+1)
 		for j, subset := range set {
