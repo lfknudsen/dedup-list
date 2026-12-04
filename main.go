@@ -14,7 +14,6 @@ import (
 
 var exe = filepath.Base(os.Args[0])
 
-var File = flag.StringP("file", "f", "", "Path to the JSON file to read.")
 var Act = flag.BoolP("act", "a", false,
 	"If true, the programme will go through each entry and allow the user to delete one of the duplicates.")
 var Search = flag.StringP("search", "s", "", "Search entries for the given search term")
@@ -24,7 +23,7 @@ type Dedup struct {
 }
 
 func printHelp() {
-	fmt.Printf("Usage: %s [OPTIONS] [-f|--file] <filename>\n\nOptions:\n", exe)
+	fmt.Printf("Usage: %s [OPTIONS] <filename>\n\nOptions:\n", exe)
 	flag.PrintDefaults()
 }
 
@@ -32,6 +31,10 @@ func main() {
 	flag.Usage = printHelp
 	flag.Parse()
 
+	if flag.NArg() == 0 {
+		printHelp()
+		os.Exit(1)
+	}
 	contents, err := os.ReadFile(flag.Args()[0])
 	if err != nil {
 		panic(err)
