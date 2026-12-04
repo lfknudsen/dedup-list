@@ -17,6 +17,7 @@ var exe = filepath.Base(os.Args[0])
 var File = flag.StringP("file", "f", "", "Path to the JSON file to read.")
 var Act = flag.BoolP("act", "a", false,
 	"If true, the programme will go through each entry and allow the user to delete one of the duplicates.")
+var Search = flag.StringP("search", "s", "", "Search entries for the given search term")
 
 type Dedup struct {
 	Dupes [][][]string `json:"dupes"`
@@ -41,7 +42,28 @@ func main() {
 	}
 	reader := bufio.NewReader(os.Stdin)
 
-	for i, set := range dedup.Dupes {
+	var matches [][][]string
+	if *Search != "" {
+		matches = make([][][]string, 0, len(dedup.Dupes))
+		for _, set := range dedup.Dupes {
+			for _, subset := range set {
+				for _, entry := range subset {
+					entry = strings.TrimPrefix(subset[0], `\\?\`)
+					if strings.Contains(entry, *Search) {
+						matches = append(matches, set)
+						goto after
+					}
+				}
+			}
+		after:
+			continue
+		}
+		fmt.Printf("Found \033[93m%d\033[0m duplicate sets:\n", len(matches))
+	} else {
+		matches = dedup.Dupes
+	}
+
+	for i, set := range matches {
 		fmt.Printf("\033[92mDuplicate Set % 4d\033[0m\n", i+1)
 		for j, subset := range set {
 			for _, entry := range subset {
