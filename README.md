@@ -5,6 +5,16 @@ either list the sets of duplicates in a human-readable format, or
 go through each of them with the option to delete one of the duplicates in each
 set.
 
+## Dependencies
+
+Requires [dupe-krill](https://github.com/kornelski/dupe-krill) installed on your PATH.
+
+## Setup
+
+```
+go build
+```
+
 ## Usage
 
 First execute `dupe-krill` to get a list of duplicate file-sets:
