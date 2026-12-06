@@ -5,6 +5,12 @@ either list the sets of duplicates in a human-readable format, or
 go through each of them with the option to delete one of the duplicates in each
 set.
 
+Note that choosing to delete a file through this programme doesn't
+affect the underlying .json file which was output from `dupe-krill`.\
+If you delete some of the duplicates and close this programme before
+getting through the whole list, you will want to re-run `dupe-krill`
+before executing this programme again on the same .json.
+
 ## Dependencies
 
 Requires [dupe-krill](https://github.com/kornelski/dupe-krill) installed on your PATH.
