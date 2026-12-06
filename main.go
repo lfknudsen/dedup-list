@@ -105,12 +105,15 @@ func main() {
 			}
 		}
 		if *Act {
-			fmt.Println("Enter number of entry to delete, or leave blank to continue without deleting:")
+			fmt.Println("Enter number of entry to delete, leave blank to continue without deleting, or enter q to stop now:")
 			text, _ := reader.ReadString('\n')
 			text = strings.TrimSpace(text)
 			if text == "" {
 				after = append(after, [][][]string{set}...)
 				continue
+			}
+			if text == "q" {
+				break
 			}
 			toDelete, err := strconv.ParseInt(text, 10, 64)
 			if err != nil {
